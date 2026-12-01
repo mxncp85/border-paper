@@ -64,6 +64,7 @@ Un règlement tiré au hasard chaque jour, de plus en plus chargé, avec des jou
 ## Sauvegarde et comptes
 
 - **Sauvegarde automatique** au début de chaque journée, dans le navigateur (`localStorage`). On peut reprendre la campagne et le mode infini depuis le menu.
+- **Réinitialiser ma progression** (menu) efface la campagne, la partie infinie et le record, y compris sur le compte en ligne si on est connecté.
 - **Comptes utilisateurs** (optionnels) via [Supabase](https://supabase.com) : inscription par email et mot de passe, puis progression synchronisée entre appareils. La sauvegarde la plus récente l'emporte.
 
 ### Activer les comptes (Supabase)

@@ -389,13 +389,19 @@ ${sv.endless?`<button id="mECont" class="big alt">Continuer l'infini · jour ${s
 <button id="mEnd" class="big alt">Mode infini</button>
 </div>
 <p class="small">Record en mode infini : ${sv.best||0} jour${(sv.best||0)>1?"s":""}</p>
+${sv.campaign||sv.endless||sv.best?`<button id="mReset" class="alt">Réinitialiser ma progression</button>`:""}
 <div id="acct" class="acct"></div>
 <details class="how"><summary>Comment jouer</summary><ul><li><b>Accepter / Refuser</b> : tamponnez le passeport. Plus tard : <b>Arrêter</b> et <b>Fouiller</b>.</li><li><b>Inspecter</b> : cliquez sur deux éléments qui se contredisent (un champ, une règle, la date du jour, le visage) pour confronter l'entrant.</li><li>Chaque jour : 2 erreurs tolérées, puis 5 ₽ de pénalité. Le soir, payez loyer, chauffage, nourriture et médicaments.</li><li>Certains voyageurs vous proposeront des marchés. Vos choix décident de la fin.</li><li>Raccourcis : A, R, D, F, I, Échap.</li></ul></details></div>`);
   if($("mCont"))$("mCont").onclick=()=>resume("campaign");
-  $("mNew").onclick=()=>newRun("campaign");
+  $("mNew").onclick=()=>sv.campaign?confirmBox("Nouvelle campagne",`Votre campagne en cours (jour ${sv.campaign.day}) sera remplacée. Continuer ?`,"Recommencer",()=>newRun("campaign")):newRun("campaign");
   if($("mECont"))$("mECont").onclick=()=>resume("endless");
-  $("mEnd").onclick=()=>newRun("endless");
+  $("mEnd").onclick=()=>sv.endless?confirmBox("Mode infini",`Votre partie infinie en cours (jour ${sv.endless.day}) sera remplacée. Votre record est conservé. Continuer ?`,"Nouvelle partie",()=>newRun("endless")):newRun("endless");
+  if($("mReset"))$("mReset").onclick=()=>confirmBox("Réinitialiser ma progression",`Cela efface la campagne en cours, la partie infinie et votre record${Save.user()?", dans ce navigateur et sur votre compte en ligne":" dans ce navigateur"}. C'est définitif.`,"Tout effacer",async()=>{setSaveStatus(await Save.reset());showTitle()});
   renderAccount();
+}
+function confirmBox(title,text,okLabel,onOk){
+  screen(`<div class="paper"><div class="mast">${esc(title)}</div><p>${esc(text)}</p><div class="opts"><button id="cOk" class="big">${esc(okLabel)}</button><button id="cNo" class="big alt">Annuler</button></div></div>`);
+  $("cOk").onclick=onOk;$("cNo").onclick=showTitle;$("cNo").focus();
 }
 function renderAccount(){
   const el=$("acct");if(!el)return;

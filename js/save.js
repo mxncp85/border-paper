@@ -63,5 +63,13 @@ window.Save = (() => {
   }
   async function signOut() { if (client) await client.auth.signOut(); user = null; }
 
-  return { enabled, init, get, set, sync, signUp, signIn, signOut, user: () => user };
+  // Efface toute la progression (navigateur + compte en ligne)
+  async function reset() {
+    data = Object.assign(empty(), { updated: Date.now() });
+    writeLocal(data);
+    if (!user) return "local";
+    try { await pushCloud(); return "cloud"; } catch (e) { console.warn(e); return "error"; }
+  }
+
+  return { enabled, init, get, set, reset, sync, signUp, signIn, signOut, user: () => user };
 })();
