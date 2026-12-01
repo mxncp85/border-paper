@@ -49,7 +49,7 @@ Les voyageurs sont générés aléatoirement : visage en pixel art, nom selon le
 Aucune dépendance et aucune étape de build : tout tient dans `index.html`.
 
 - En local : ouvrez `index.html` dans un navigateur.
-- En ligne : le dépôt se déploie tel quel comme site statique (Vercel, Netlify, GitHub Pages…).
+- En ligne : vous pouvez aller sur le site https://border-paper.vercel.app/ pour tester le jeu
 
 ## Technique
 
