@@ -4,5 +4,5 @@
 // La clé anon est faite pour être publique : la sécurité repose sur les règles RLS de supabase/schema.sql.
 window.BP_CONFIG = {
   supabaseUrl: "https://gwowbggwmjsjvsluxkxv.supabase.co",
-  supabaseAnonKey: ""
+  supabaseAnonKey: "sb_publishable_eF9NyjdTtT6B-NGx4YCHvA_m63QV5GF"
 };

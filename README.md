@@ -108,7 +108,7 @@ Aucune dépendance et aucune étape de build.
 - Pixel art dessiné sur `<canvas>` (portraits, scène enneigée).
 - Sons générés avec la Web Audio API.
 - Polices : VT323 et Press Start 2P (Google Fonts).
-- Auth et base de données : Supabase (`@supabase/supabase-js` 2.45.4 via CDN).
+- Auth et base de données : Supabase (`@supabase/supabase-js` 2.119.0 via CDN).
 
 ## Pistes pour la suite
 
