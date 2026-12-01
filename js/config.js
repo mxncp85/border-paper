@@ -3,6 +3,6 @@
 // Renseignez l'URL du projet et la clé publique « anon » (Project Settings > API).
 // La clé anon est faite pour être publique : la sécurité repose sur les règles RLS de supabase/schema.sql.
 window.BP_CONFIG = {
-  supabaseUrl: "",
+  supabaseUrl: "https://gwowbggwmjsjvsluxkxv.supabase.co",
   supabaseAnonKey: ""
 };
