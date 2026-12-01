@@ -3,100 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Poste-frontière n°7</title>
+<title>Border Paper · КПП-7</title>
+<meta name="description" content="Jeu de navigateur en pixel art : agent de frontière soviétique en 1984. Contrôlez les papiers, choisissez votre camp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<style>
-/* VOICE: bureaucratique, froid, un brin absurde
-   IDEA: le bureau d'une guérite de frontière : papiers, tampons, règlement
-   PICTURE: scène pixel art enneigée + portraits pixel au guichet
-   COLOUR and TYPE: ardoise nocturne, bois, papier crème, rouge tampon et vert ; VT323 + Press Start 2P
-   LAYOUT: HUD, scène|guichet, actions, bureau|règlement ; empilé sous 820px */
-:root{color-scheme:dark;--bg:#14120e;--panel:#221f19;--line:#3a3428;--wood:#4b3220;--wood2:#382416;--paper:#ece2c6;--paper2:#dcd0ae;--ink:#2a2118;--mut:#7c6f58;--red:#b3302c;--grn:#4f7d32;--gold:#e0b04a;--hud:#ddd4bd}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--hud);font:20px/1.15 "VT323",ui-monospace,monospace;overflow-x:clip}
-canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
-#app{max-width:1200px;margin:0 auto;padding:10px max(2vw,8px) 24px}
-.hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 12px;background:var(--panel);border:2px solid var(--line)}
-.hud b{font:12px "Press Start 2P",monospace;color:var(--gold)}
-.hud i{font-style:normal;color:#fff}
-.hud .sp{flex:1}
-.hud button{min-height:34px;padding:6px 10px;font-size:10px}
-.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;margin-top:10px}
-.sceneBox{background:#000;border:2px solid var(--line);align-self:start}
-#scene{width:100%;height:auto;aspect-ratio:160/72}
-.counter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--panel);border:2px solid var(--line);padding:10px}
-.booth{display:flex;flex-direction:column;gap:6px}
-#who{width:150px;height:150px;background:#4a4436;overflow:hidden;border:4px solid #6a5a40}
-#portrait{width:100%;height:100%;transform:translateY(105%);transition:transform .45s steps(6)}
-#who.in #portrait{transform:none}
-#scale{background:#111;color:#7dff7d;text-align:center;padding:2px;border:2px solid #555}
-#log{height:184px;overflow-y:auto;font-size:19px;padding-right:4px}
-.ln{margin:0 0 6px}.ln.me{color:#a9c4e0}.ln.npc{color:#f1e6c8}.ln.sys{color:var(--gold)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-button{font:12px "Press Start 2P",monospace;min-height:44px;padding:10px 14px;border:0;cursor:pointer;color:#fff;background:#5a5244;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.15)}
-button:active{box-shadow:inset 3px 3px 0 rgba(0,0,0,.35)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.ok{background:var(--grn)}.no{background:var(--red)}.det{background:#2a2a2a;color:#ffcc33}.insp{background:#7a5a1e}.insp.on{background:var(--gold);color:#2a1d08}
-#hint{font-size:19px;color:var(--gold);flex:1 1 220px}
-.bottom{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
-#desk{background:var(--wood);border:2px solid var(--wood2);padding:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;align-content:flex-start;min-height:300px;background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.09) 22px 24px)}
-.doc{background:var(--paper);color:var(--ink);padding:10px 12px;width:270px;box-shadow:4px 4px 0 rgba(0,0,0,.35);position:relative;font-size:19px}
-.doc:nth-child(2){transform:rotate(1deg)}.doc:nth-child(3){transform:rotate(-1deg)}
-.doc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin:6px 0 0}
-.doc dt{color:var(--mut);white-space:nowrap}.doc dd{margin:0;overflow-wrap:anywhere}
-.pp{width:340px;padding:0}
-.pph{background:var(--c);color:#f3e3b0;padding:6px 10px;display:flex;justify-content:space-between;align-items:baseline}
-.pph span{font:11px "Press Start 2P",monospace}
-.ppb{display:flex;gap:10px;padding:10px}
-.photo{width:80px;height:80px;border:2px solid #8d8269;flex:none}
-.pm{background:#dfe8cf}.vx{background:#e8e2f0}
-.dh{font-size:18px;border-bottom:2px dashed rgba(0,0,0,.25);padding-bottom:4px}
-.miss{background:transparent;border:2px dashed rgba(255,240,200,.35);color:#e6d7b0;box-shadow:none;text-align:center;padding:24px 10px;width:200px}
-.seal{display:inline-block;margin-top:8px;border:3px double var(--red);color:var(--red);border-radius:50%;padding:10px 8px;font-size:15px;transform:rotate(-8deg);text-align:center;line-height:1}
-.seals{display:flex;flex-wrap:wrap;gap:6px}
-.stz{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
-.stamp{font:13px "Press Start 2P",monospace;padding:10px;border:4px solid;transform:rotate(-12deg);animation:thump .22s ease-out;background:rgba(236,226,198,.6)}
-.stamp.ok{color:#2f6a1c}.stamp.no{color:#a3262a}.stamp.det{color:#222}
-@keyframes thump{from{transform:rotate(-12deg) scale(2.2);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
-#book{background:var(--paper2);color:var(--ink);padding:12px 14px;font-size:19px;border:2px solid #b9ab86;align-self:start}
-#book h3,#book h4{font:11px/1.4 "Press Start 2P",monospace;margin:4px 0 8px}
-#book h4{margin-top:14px;color:#5a4a30}
-#book ul{margin:0;padding-left:18px}#book li{margin-bottom:5px}
-#book li.new{color:#8a1f1f}
-.small{font-size:17px}
-.wanted{display:grid;gap:6px}.w{display:flex;gap:8px;align-items:center}.w canvas{width:52px;height:52px;border:2px solid #333;flex:none}
-body.insp .f{cursor:crosshair;outline:1px dashed rgba(224,176,74,.8);outline-offset:1px}
-body.insp .f:hover{outline:2px solid var(--gold)}
-.f.sel{outline:3px solid var(--gold)!important;background-color:rgba(224,176,74,.28)}
-.f.bad{outline:3px solid #e04040!important;background-color:rgba(224,64,64,.22)}
-.f.good{outline:3px solid #5fb04a!important}
-#cite{position:fixed;right:16px;bottom:16px;max-width:340px;background:#f2c7c7;color:#4a1010;padding:10px 14px;border:3px solid #a3262a;font-size:19px;z-index:5;transform:rotate(1.5deg)}
-#cite b{font:11px/1.5 "Press Start 2P",monospace}
-#cite p{margin:6px 0 0}
-.screen{position:fixed;inset:0;background:rgba(10,9,7,.9);display:grid;place-items:center;padding:16px;z-index:10;overflow:auto}
-.screen[hidden]{display:none}
-.paper{background:var(--paper);color:var(--ink);max-width:620px;width:100%;padding:22px 26px;box-shadow:8px 8px 0 rgba(0,0,0,.5)}
-.mast{font:14px/1.6 "Press Start 2P",monospace;border-bottom:4px double var(--ink);padding-bottom:8px}
-.mast small{font:18px "VT323",monospace;display:block}
-.paper h2{font:16px/1.5 "Press Start 2P",monospace;margin:16px 0 8px}
-.paper h3{font:12px "Press Start 2P",monospace;margin:16px 0 6px}
-.paper .side{background:var(--paper2);padding:6px 10px;font-style:italic}
-.paper li{margin-bottom:4px}.paper li.new{color:#8a1f1f}
-.paper table{width:100%;border-collapse:collapse}.paper td{padding:4px 0;border-bottom:1px dashed #b9ab86}.paper td:last-child{text-align:right;white-space:nowrap}
-.paper tr.tot td{border-top:3px solid var(--ink);border-bottom:0;font-size:22px}
-.big{margin-top:16px;font-size:13px;background:var(--red);padding:14px 18px}
-.title{text-align:center;max-width:640px}
-.title h1{font:clamp(34px,8vw,64px) "Press Start 2P",monospace;color:var(--red);margin:0 0 12px;text-shadow:4px 4px 0 #000}
-.title .sub{font:13px "Press Start 2P",monospace;color:var(--gold)}
-.title p{font-size:22px}
-.how{text-align:left;font-size:20px;background:var(--panel);padding:12px 12px 12px 30px;border:2px solid var(--line)}
-.how li{margin-bottom:4px}
-@media(max-width:820px){.top,.bottom{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.counter{grid-template-columns:minmax(0,1fr)}#who{width:120px;height:120px}.doc,.pp,.miss{width:100%}button{font-size:10px;padding:10px}.paper{padding:16px}}
-@media(prefers-reduced-motion:reduce){#portrait{transition:none}.stamp{animation:none}}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%23b3302c%22/%3E%3Crect x=%223%22 y=%224%22 width=%2210%22 height=%228%22 fill=%22%23ece2c6%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
@@ -105,11 +18,13 @@ body.insp .f:hover{outline:2px solid var(--gold)}
     <span>Jour <i id="hDay">1</i></span>
     <span class="f" data-k="today" title="Date du jour"><i id="hDate">—</i></span>
     <span>⏱ <i id="hClock">06:00</i></span>
+    <span id="hSave"></span>
     <span class="sp"></span>
     <span>Traités <i id="hDone">0</i></span>
     <span>Erreurs <i id="hErr">0</i></span>
     <span>Épargne <i id="hMoney">30</i> ₽</span>
     <button id="bMute" aria-label="Couper le son">Son : oui</button>
+    <button id="bMenu">Menu</button>
   </header>
   <section class="top">
     <div class="sceneBox"><canvas id="scene" width="160" height="72" aria-label="Le poste-frontière sous la neige"></canvas></div>
@@ -125,6 +40,7 @@ body.insp .f:hover{outline:2px solid var(--gold)}
     <button id="bAccept" class="ok">Accepter <small>(A)</small></button>
     <button id="bRefuse" class="no">Refuser <small>(R)</small></button>
     <button id="bDetain" class="det" hidden>Arrêter <small>(D)</small></button>
+    <button id="bSearch" class="sch" hidden>Fouiller <small>(F)</small></button>
     <button id="bInspect" class="insp">Inspecter <small>(I)</small></button>
     <span id="hint"></span>
   </div>
@@ -136,255 +52,10 @@ body.insp .f:hover{outline:2px solid var(--gold)}
 </div>
 <div id="screen" class="screen"></div>
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const chance=p=>Math.random()<p;
-const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-const fmt=d=>String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const shade=(h,k=.78)=>{const n=parseInt(h.slice(1),16);const q=v=>Math.min(255,Math.round(v*k));const r=q(n>>16&255),g=q(n>>8&255),b=q(n&255);return"#"+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* ---------- Données ---------- */
-const C={
-SU:{n:"СССР",fr:"URSS",col:"#8e1f1f",cities:["Moscou","Leningrad","Kiev","Minsk","Novossibirsk"],fm:["Dmitri","Ivan","Sergueï","Alexeï","Nikolaï","Oleg","Boris","Pavel","Iouri"],ff:["Olga","Natalia","Irina","Svetlana","Tatiana","Ludmila","Galina"],ln:["Volkov","Petrov","Smirnov","Kozlov","Morozov","Popov","Lebedev","Orlov","Zaïtsev"],fem:l=>l+"a"},
-FI:{n:"SUOMI",fr:"Finlande",col:"#23457e",cities:["Helsinki","Turku","Oulu","Tampere"],fm:["Mikko","Jari","Pekka","Antti","Timo"],ff:["Aino","Liisa","Satu","Tuula"],ln:["Virtanen","Korhonen","Nieminen","Mäkinen","Laine"],fem:l=>l},
-PL:{n:"POLSKA",fr:"Pologne",col:"#6b1f3a",cities:["Varsovie","Cracovie","Gdańsk","Łódź"],fm:["Piotr","Tomasz","Krzysztof","Marek"],ff:["Anna","Katarzyna","Agnieszka","Ewa"],ln:["Nowak","Kowalski","Wiśniewski","Zieliński","Lewandowski"],fem:l=>l.endsWith("ski")?l.slice(0,-1)+"a":l},
-DD:{n:"DDR",fr:"RDA",col:"#2a4a33",cities:["Berlin-Est","Leipzig","Dresde","Rostock"],fm:["Klaus","Jürgen","Uwe","Dieter"],ff:["Petra","Sabine","Monika","Heike"],ln:["Müller","Schmidt","Schneider","Fischer","Weber"],fem:l=>l},
-MN:{n:"МОНГОЛ",fr:"Mongolie",col:"#1f5a5a",cities:["Oulan-Bator","Darkhan","Erdenet"],fm:["Ganbold","Bat-Erdene","Tömör","Sükhbaatar"],ff:["Oyuun","Saraa","Altantsetseg","Narantuya"],ln:["Batbayar","Dorj","Gantulga","Tserendorj"],fem:l=>l},
-CS:{n:"ČSSR",fr:"Tchécoslovaquie",col:"#2c2f5e",cities:["Prague","Brno","Bratislava","Ostrava"],fm:["Jan","Petr","Pavel","Tomáš"],ff:["Jana","Eva","Hana","Lenka"],ln:["Novák","Svoboda","Dvořák","Černý","Procházka"],fem:l=>l.endsWith("ý")?l.slice(0,-1)+"á":l.endsWith("a")?l.slice(0,-1)+"ová":l+"ová"}
-};
-const VALID=["МИД · МОСКВА","МИД · ЛЕНИНГРАД","КОНСУЛ · КИЕВ"];
-const FAKE=["МЫД · МОСКВА","МИД · ЛЕНИНГРАТ","КОНСУЛ · КИЕФ","МИД · МИНСК","МИД · МОСКВЯ"];
-const PURP=["Tourisme","Visite familiale","Travail","Transit"];
-const DUR={"Tourisme":"14 jours","Visite familiale":"30 jours","Travail":"1 an","Transit":"3 jours"};
-const DRS=["Dr Ivanova","Dr Haraldsen","Dr Kowal","Dr Brenner","Dr Sükh"];
-const CRIMES=["Contrebande de caviar","Espionnage","Vol d'un tracteur (entier)","Faux-monnayage","Trafic de jeans américains","Évasion de prison"];
-const SK=["#f1c9a5","#e3b086","#c98d5e","#a8714b","#f7dcc4"],HC=["#2a1d14","#5a3a1e","#8a5a2b","#c9a24e","#d8d2c4","#151515","#9a3b1e"],CO=["#3d4a5c","#5a3d2e","#2f4a3a","#5e5e5e","#4a2f4a","#7a2a2a","#2b2b3a"],SC=["#a3262a","#2f5a8a","#8a6a1e","#3f6b2a","#6a2f6a"];
-
-const RULES=[
-{d:1,k:"rule-pass",t:"Passeport valide (non expiré) obligatoire pour tous."},
-{d:1,k:"rule-soviet",t:"Aujourd'hui : citoyens soviétiques (СССР) uniquement.",until:1},
-{d:2,k:"rule-permit",t:"Étrangers : permis d'entrée obligatoire, non expiré, au même nom et même numéro que le passeport."},
-{d:3,k:"rule-city",t:"La ville de délivrance du passeport doit appartenir au pays émetteur."},
-{d:3,k:"rule-seals",t:"Le permis doit porter un sceau officiel valide (voir modèles)."},
-{d:4,k:"rule-photo",t:"La photo du passeport doit correspondre au visage de l'entrant."},
-{d:5,k:"rule-vax",t:"Tous : certificat de vaccination contre la polio de moins de 3 ans, au nom du porteur."},
-{d:6,k:"rule-wanted",t:"Individus recherchés : ARRÊTER, quels que soient leurs papiers."},
-{d:6,k:"rule-purpose",t:"Le motif annoncé à l'oral doit correspondre au motif du permis."},
-{d:7,k:"rule-weight",t:"Étrangers : le poids mesuré doit correspondre au poids déclaré (±2 kg)."}
-];
-const NEWS={
-1:["Réouverture du poste n°7","Le ministère vous affecte au poste-frontière n°7. Aujourd'hui, seuls les citoyens soviétiques peuvent entrer. Vérifiez la validité des passeports.","Météo : neige. Demain : neige. Après-demain : on verra."],
-2:["Les visiteurs étrangers sont admis","À partir d'aujourd'hui, les étrangers munis d'un permis d'entrée en règle peuvent passer. Comparez le nom et le numéro avec le passeport.","Record : un kolkhoze de Toula récolte 4 tonnes de betteraves en une journée."],
-3:["Vague de faux documents","Des sceaux contrefaits et des passeports aux villes fantaisistes circulent. Vérifiez chaque sceau et chaque ville de délivrance.","Un homme interpellé à Brest avec un tampon sculpté dans une pomme de terre."],
-4:["Usurpations d'identité en hausse","Des voyageurs présentent les papiers d'autrui. Comparez la photo du passeport avec le visage au guichet.","Leipzig : un chat élu employé du mois au bureau des passeports."],
-5:["Épidémie de poliomyélite","Un certificat de vaccination de moins de trois ans est désormais exigé de tous les voyageurs, citoyens compris.","Le ministère de la Santé rappelle que le froid ne tue pas les microbes. Ni les fonctionnaires."],
-6:["Évasion : trois fugitifs en cavale","Trois individus dangereux tentent de franchir la frontière sous de faux noms. Fiez-vous aux visages et arrêtez-les. Écoutez aussi ce que disent les voyageurs.","Un tracteur porté disparu dans la région de Pskov. Toute information est bienvenue."],
-7:["Le caviar fuit le pays","Une balance est installée au guichet. Comparez le poids mesuré au poids déclaré sur le permis. Dernier jour de votre période d'évaluation.","Votre dossier sera examiné ce soir par le ministère. Bonne chance, camarade."]
-};
-const GREET=["Добрый день.","Voici mes papiers.","...","Faites vite, mon train part dans une heure.","Il fait un froid à geler les moustaches.","Bonjour camarade ! Belle casquette.","Six heures de queue. J'ai vu passer des saisons.","Mes papiers sont en règle. Enfin... je crois.","Vous souriez parfois ? Non ? D'accord.","Mon père est enterré de l'autre côté. Je vais sur sa tombe.","J'ai apporté des cornichons. Pour moi. Pas pour vous.","Je n'ai rien à déclarer, à part mon amour pour ce pays.","On m'a volé mon écharpe dans la file. C'est normal ?","Mes enfants m'attendent. Je ne les ai pas vus depuis l'été.","Bonjour. Je suis fatigué, je n'ai pas dormi depuis deux jours.","Vous êtes le même agent que la dernière fois ? Vous avez maigri."];
-const TALK={"Tourisme":["Je veux voir la place Rouge, et le mausolée.","Des vacances ! On m'a dit que l'hiver ici est doux. Ha.","Je viens visiter les musées de Leningrad."],
-"Visite familiale":["Je rends visite à ma sœur.","Ma tante fait le meilleur bortsch du pays. Elle m'attend.","Mon frère se marie samedi."],
-"Travail":["J'ai un contrat à l'usine de tracteurs.","Les tracteurs ne vont pas se construire tout seuls.","Je suis ingénieur, on m'attend au chantier du barrage."],
-"Transit":["Je ne fais que passer, direction Vladivostok.","Je prends le Transsibérien ce soir, je ne reste pas.","Juste un changement de train, promis."]};
-const TALK_SU=["Je rentre chez moi.","Retour à la maison, enfin.","Je reviens d'un congrès à Varsovie.","Je rentre de chez ma cousine, à Helsinki."];
-const REP={ppExp:["Expiré ? Seulement de quelques jours...","Le temps passe si vite, camarade."],foreign1:["Mais... personne ne m'a prévenu !","Je reviendrai demain, alors."],noPm:["Un permis ? On ne m'a rien demandé au départ...","Je l'ai oublié dans le train. Je vous jure."],pmName:["Une faute de frappe de l'administration !","C'est l'orthographe de ma grand-mère."],pmNum:["Les chiffres, je les mélange toujours.","Ce n'est pas moi qui l'ai rempli !"],pmExp:["J'ai attendu si longtemps dans la file qu'il a expiré.","Ah. Je n'avais pas vu."],city:["C'est... une ville jumelée.","J'ai beaucoup déménagé."],seal:["Le tampon est officiel. Très officiel.","Ils ont changé de tampon la semaine dernière, non ?"],photo:["J'ai beaucoup changé. Le régime.","C'est une vieille photo..."],noVx:["Je ne suis jamais malade, regardez-moi !","Le dispensaire était fermé."],vxName:["Le médecin écrit comme un chat qui court.","C'est mon nom... enfin presque."],vxDate:["Trois ans déjà ? Vraiment ?","Je me sens encore très vacciné."],purpose:["J'ai dit ça ? Je voulais dire l'autre chose.","Les deux ! Je fais les deux."],weight:["C'est le déjeuner.","Ce sont mes os. Ils sont lourds."],wanted:["Vous me confondez avec mon cousin.","... Je n'ai rien fait."]};
-const LEAVE={accept:["Спасибо.","Merci, camarade !","Enfin...","Que la neige vous soit légère.","Je vous enverrai une carte postale."],refuse:["Mais... j'ai attendu six heures !","Je reviendrai. Avec de meilleurs papiers.","Vous n'avez pas de cœur.","...","Ma mère va être furieuse."],detain:["Lâchez-moi ! Je veux un avocat !","Vous faites une grave erreur.","Ce n'était pas moi, c'était le tracteur !"]};
-const QUIPS=["Votre chef a hoché la tête. C'est rare.","Le chauffage marche. Un peu.","Il neige encore. Évidemment.","Votre voisin a encore joué de l'accordéon toute la nuit.","Le thé de la cantine avait un goût de tampon encreur."];
-
-/* ---------- Pixel art ---------- */
-function randFace(sex){const m=sex==="M";return{skin:pick(SK),hc:pick(HC),coat:pick(CO),sc:pick(SC),hair:m?pick([0,0,1,3,5]):pick([2,2,4,5,0]),beard:m&&chance(.22),mus:m&&chance(.28),gl:chance(.22),old:chance(.3),eye:R(0,1)}}
-function otherFace(f,sex){let g;do{g=randFace(sex);g.hc=pick(HC.filter(c=>c!==f.hc))}while(g.hair===f.hair&&g.skin===f.skin);return g}
-function drawFace(cv,f,bg){const x=cv.getContext("2d");const p=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
-p(0,0,32,32,bg);
-if(f.cat){p(4,25,24,7,"#3d4a5c");p(8,9,16,15,"#d98a3a");p(8,5,4,5,"#d98a3a");p(20,5,4,5,"#d98a3a");p(9,6,2,2,"#f2b8a0");p(21,6,2,2,"#f2b8a0");p(11,14,3,3,"#5fb04a");p(18,14,3,3,"#5fb04a");p(12,14,1,3,"#111");p(19,14,1,3,"#111");p(15,18,2,1,"#e07a7a");p(14,20,1,1,"#5a2a10");p(17,20,1,1,"#5a2a10");p(3,19,6,1,"#f4f0e6");p(23,19,6,1,"#f4f0e6");p(4,21,5,1,"#f4f0e6");p(23,21,5,1,"#f4f0e6");p(11,10,1,2,"#b86a24");p(15,10,2,2,"#b86a24");p(20,10,1,2,"#b86a24");return}
-const sh=shade(f.skin),hc=f.hc;
-p(4,25,24,7,f.coat);p(12,25,8,2,shade(f.coat));p(13,21,6,5,sh);
-p(9,7,14,15,f.skin);p(8,9,1,11,f.skin);p(23,9,1,11,f.skin);p(10,22,12,1,f.skin);p(7,13,1,4,sh);p(24,13,1,4,sh);
-if(f.hair===0){p(9,5,14,4,hc);p(8,7,2,5,hc);p(22,7,2,5,hc)}
-else if(f.hair===1){p(8,9,2,4,hc);p(22,9,2,4,hc);p(12,8,3,1,shade(f.skin,1.08))}
-else if(f.hair===2){p(8,4,16,5,hc);p(7,7,3,15,hc);p(22,7,3,15,hc);p(9,8,3,2,hc)}
-else if(f.hair===3){const fur="#5b4630";p(7,2,18,7,fur);p(6,7,4,10,fur);p(22,7,4,10,fur);p(11,3,10,4,"#7a6044");p(15,4,2,2,"#c8302c")}
-else if(f.hair===4){p(7,3,18,7,f.sc);p(6,8,4,13,f.sc);p(22,8,4,13,f.sc);p(11,22,10,3,f.sc);p(9,4,2,1,shade(f.sc));p(19,6,2,1,shade(f.sc));p(13,8,2,1,shade(f.sc))}
-else{p(7,3,18,6,hc);p(6,5,3,10,hc);p(23,5,3,10,hc);p(9,2,4,1,hc);p(17,2,5,1,hc)}
-p(11,11,3,1,hc);p(18,11,3,1,hc);
-p(11,13,3,2,"#f3efe6");p(18,13,3,2,"#f3efe6");p(12+f.eye,13,1,2,"#1a1410");p(19+f.eye,13,1,2,"#1a1410");
-p(15,15,2,3,sh);
-if(f.old){p(12,9,8,1,sh);p(10,17,1,2,sh);p(21,17,1,2,sh)}
-if(f.beard){p(9,18,14,5,hc);p(8,15,1,5,hc);p(23,15,1,5,hc)}
-if(f.mus||f.beard)p(12,18,8,1,shade(hc,.9));
-p(13,19,6,1,"#7a3a32");
-if(f.gl){const g="#222";p(10,12,5,1,g);p(10,15,5,1,g);p(10,12,1,4,g);p(14,12,1,4,g);p(17,12,5,1,g);p(17,15,5,1,g);p(17,12,1,4,g);p(21,12,1,4,g);p(15,13,2,1,g)}}
-
-/* ---------- État ---------- */
-const S={day:1,money:30,play:false,busy:false,over:false,inspect:false,sel:null,mute:false,cur:null,queue:[],wanted:[],t:0,len:180,done:0,ok:0,err:0,tDone:0,tOk:0,tErr:0,gate:0,today:new Date(1984,2,12)};
-const LEN=[0,150,180,200,220,240,250,260];
-const dateOf=d=>new Date(1984,2,11+d);
-
-/* ---------- Défauts ---------- */
-const FL=[
-{id:"ppExp",d:1,ok:e=>true,go:e=>{e.pp.exp=addD(S.today,-R(1,120));return["pp-exp","today","Passeport expiré"]}},
-{id:"noPm",d:2,ok:e=>e.foreign&&e.pm,go:e=>{e.pm=null;return["pm-missing","pp-country","Permis d'entrée manquant"]}},
-{id:"pmName",d:2,ok:e=>e.pm,go:e=>{e.pm.name=mutate(e.pm.name);return["pm-name","pp-name","Nom différent sur le permis"]}},
-{id:"pmNum",d:2,ok:e=>e.pm,go:e=>{e.pm.num=mutNum(e.pm.num);return["pm-num","pp-num","Numéro de passeport différent sur le permis"]}},
-{id:"pmExp",d:2,ok:e=>e.pm,go:e=>{e.pm.exp=addD(S.today,-R(1,60));return["pm-exp","today","Permis expiré"]}},
-{id:"city",d:3,ok:e=>true,go:e=>{const o=pick(Object.keys(C).filter(k=>k!==e.cc));e.pp.city=pick(C[o].cities);return["pp-city","pp-country","Ville de délivrance invalide"]}},
-{id:"seal",d:3,ok:e=>e.pm,go:e=>{e.pm.seal=pick(FAKE);return["pm-seal","rule-seals","Sceau falsifié"]}},
-{id:"photo",d:4,ok:e=>true,go:e=>{e.pp.photo=otherFace(e.face,e.sex);return["pp-photo","portrait","La photo ne correspond pas au visage"]}},
-{id:"noVx",d:5,ok:e=>e.vx,go:e=>{e.vx=null;return["vx-missing","rule-vax","Certificat de vaccination manquant"]}},
-{id:"vxName",d:5,ok:e=>e.vx,go:e=>{e.vx.name=mutate(e.vx.name);return["vx-name","pp-name","Nom différent sur le certificat de vaccination"]}},
-{id:"vxDate",d:5,ok:e=>e.vx,go:e=>{e.vx.date=addD(S.today,-R(1100,1600));return["vx-date","today","Vaccination de plus de 3 ans"]}},
-{id:"purpose",d:6,ok:e=>e.pm,go:e=>{e.said=pick(PURP.filter(p=>p!==e.pm.purpose));return["talk-purpose","pm-purpose","Motif annoncé différent du permis"]}},
-{id:"weight",d:7,ok:e=>e.pm,go:e=>{e.kgR=e.pm.kg+R(6,14);return["scale","pm-weight","Poids non conforme (contrebande)"]}}
-];
-const SIM={o:"a",a:"o",i:"y",y:"i",v:"w",w:"v",k:"c",c:"k",e:"a",s:"z",z:"s",n:"m",m:"n",r:"l",l:"r",u:"o"};
-function mutate(s){const idx=[...s].map((c,i)=>SIM[c.toLowerCase()]?i:-1).filter(i=>i>=0);const i=pick(idx);const c=s[i],r=SIM[c.toLowerCase()];return s.slice(0,i)+(c===c.toUpperCase()?r.toUpperCase():r)+s.slice(i+1)}
-function mutNum(n){const a=[...n];const idx=a.map((c,i)=>/\d/.test(c)?i:-1).filter(i=>i>=0);const i=pick(idx);let d;do{d=String(R(0,9))}while(d===a[i]);a[i]=d;return a.join("")}
-function addFlaw(e,id){const c=FL.filter(f=>(id?f.id===id:f.d<=S.day)&&f.ok(e)&&!e.flaws.some(x=>x.id===f.id));if(!c.length)return;const pool=[];c.forEach(f=>{pool.push(f);if(f.d===S.day)pool.push(f,f)});const f=pick(pool);const r=f.go(e);e.flaws.push({id:f.id,keys:[r[0],r[1]],why:r[2]})}
-
-/* ---------- Génération des voyageurs ---------- */
-function gen(o={}){const d=S.day;const foreign=o.cc?o.cc!=="SU":(d===1?chance(.3):chance(.6));const cc=o.cc||(foreign?pick(Object.keys(C).filter(k=>k!=="SU")):"SU");const co=C[cc];
-const sex=o.sex||(chance(.5)?"M":"F");const first=o.first||pick(sex==="M"?co.fm:co.ff);let last=o.last||pick(co.ln);if(sex==="F")last=co.fem(last);
-const name=last.toUpperCase()+", "+first;const face=o.face||randFace(sex);const num=cc+"-"+R(10000,99999);const kg=R(50,104);const purpose=pick(PURP);
-const e={cc,foreign,sex,name,face,kg,kgR:kg+R(-1,1),said:purpose,flaws:[],dob:new Date(R(1922,1966),R(0,11),R(1,28)),
-pp:{name,num,city:pick(co.cities),exp:addD(S.today,R(15,1500)),photo:face},pm:null,vx:null};
-if(foreign&&d>=2)e.pm={name,num,purpose,dur:DUR[purpose],exp:addD(S.today,R(3,180)),seal:pick(VALID),kg};
-if(d>=5)e.vx={name,date:addD(S.today,-R(20,1000)),dr:pick(DRS)};
-if(d===1&&foreign)e.flaws.push({id:"foreign1",keys:["pp-country","rule-soviet"],why:"Étranger admis un jour réservé aux citoyens soviétiques"});
-else if(!o.clean&&chance(.36+d*.03)){addFlaw(e);if(d>=4&&chance(.18))addFlaw(e)}
-if(o.after)o.after(e);
-e.greet=o.greet||pick(GREET);e.talk=foreign?pick(TALK[e.said]):pick(TALK_SU);
-if(o.reply)e.flaws.forEach(f=>f.reply=o.reply);
-e.verdict=e.flaws.some(f=>f.id==="wanted")?"detain":e.flaws.length?"refuse":"accept";return e}
-function genWanted(i,greet,reply){const w=S.wanted[i];const e=gen({clean:true,sex:w.sex,face:w.face,greet});e.flaws=[{id:"wanted",keys:["portrait","wanted-"+i],why:"Individu recherché : "+w.name,reply}];e.verdict="detain";return e}
-const BABUSHKA={skin:"#f1c9a5",hc:"#d8d2c4",coat:"#5a3d2e",sc:"#a3262a",hair:4,old:true,eye:0};
-const GRANDPA={skin:"#e3b086",hc:"#d8d2c4",coat:"#3d4a5c",sc:"#000000",hair:1,beard:true,old:true,gl:true,eye:1};
-const SPECIAL={
-1:[[1,()=>gen({cc:"FI",sex:"M",first:"Jari",last:"Virtanen",greet:"Terve ! On m'a dit que vous aviez la meilleure vodka du monde. Je viens vérifier. Scientifiquement.",reply:"Mais... c'est pour la science !"})],
-   [4,()=>gen({cc:"SU",sex:"M",clean:true,greet:"Deux ans de garnison à Mourmansk. Je rentre voir ma mère. Elle ne sait pas que j'arrive."})]],
-2:[[2,()=>gen({cc:"SU",sex:"F",first:"Zoïa",last:"Kouznetsov",clean:true,face:BABUSHKA,greet:"Tenez, mon petit, de la confiture de cassis. Pour votre... efficacité.",after:e=>{e.dob=new Date(1914,3,2)}})]],
-3:[[2,()=>gen({cc:"PL",sex:"M",first:"Marek",last:"Kartofel",clean:true,greet:"Bonjour ! Tout est parfaitement officiel. Très officiel.",after:e=>{e.pm.seal="КАРТОШКА · МОСКВА";e.flaws.push({id:"seal",keys:["pm-seal","rule-seals"],why:"Sceau falsifié (« pomme de terre »)"})},reply:"Fait main. Avec une pomme de terre. Joli travail, non ?"})]],
-4:[[3,()=>gen({cc:"DD",sex:"F",first:"Heike",clean:true,greet:"Guten Tag. La photo date un peu, n'y faites pas attention.",after:e=>{e.pp.photo={cat:true};e.flaws.push({id:"photo",keys:["pp-photo","portrait"],why:"La photo du passeport est celle d'un chat"})},reply:"C'est Mitzi, mon chat. Ma photo était floue. On se ressemble, non ?"})]],
-5:[[2,()=>gen({cc:"PL",sex:"F",first:"Ewa",clean:true,greet:"Mon mari travaille à Leningrad depuis un an. Je ne l'ai pas revu depuis. S'il vous plaît.",after:e=>{e.vx.date=addD(S.today,-R(1098,1104));e.flaws.push({id:"vxDate",keys:["vx-date","today"],why:"Vaccination de plus de 3 ans (de quelques jours)"})},reply:"Le dispensaire était fermé tout l'hiver... Quelques jours de retard, ça change quoi ?"})]],
-6:[[3,()=>genWanted(0,"Bonjour ! Je suis un honnête marchand de... choses. Des choses légales.","Moi ? Recherché ? Je suis flatté, mais non.")],[8,()=>genWanted(2)]],
-7:[[2,()=>gen({cc:"FI",sex:"M",first:"Pekka",clean:true,greet:"Rien à déclarer ! À part ma joie d'être ici.",after:e=>{e.kgR=e.pm.kg+R(18,24);e.flaws.push({id:"weight",keys:["scale","pm-weight"],why:"Poids non conforme (contrebande)"})},reply:"Ce sont des muscles. Je fais beaucoup de sport. Surtout du transport de caviar."})],
-   [5,()=>genWanted(1)],
-   [7,()=>gen({cc:"SU",sex:"M",clean:true,face:GRANDPA,greet:"Je reviens de Helsinki, voir mon frère. Séparés depuis 1945. On a 78 ans tous les deux. C'était sans doute la dernière fois.",after:e=>{e.dob=new Date(1906,4,9)}})]]
-};
-
-/* ---------- Scène ---------- */
-const sc=$("scene"),sx=sc.getContext("2d");let T=0;
-const flakes=Array.from({length:70},()=>({x:Math.random()*160,y:Math.random()*72,v:.15+Math.random()*.35}));
-function drawScene(){const p=(a,b,w,h,c)=>{sx.fillStyle=c;sx.fillRect(a,b,w,h)};T++;
-p(0,0,160,72,"#27303f");p(0,24,160,20,"#2f3949");
-for(let i=0;i<160;i+=4){const h=5+((i*37)%9);p(i,40-h,4,h,"#3b4658")}
-p(20,6,2,2,"#f4f0e0");p(21,5,1,1,"#f4f0e0");
-p(0,40,160,32,"#cdd2da");p(0,52,160,9,"#8d9099");for(let i=0;i<160;i+=10)p(i,56,5,1,"#c8c2a8");
-for(let i=0;i<104;i+=6)p(i,34,1,8,"#5b5f68");p(0,35,104,1,"#5b5f68");p(0,38,104,1,"#5b5f68");
-p(140,14,12,30,"#4a4030");p(138,10,16,5,"#6a5a40");p(141,16,10,4,"#e8c86a");p(145,1,1,9,"#999");p(146,1,7,4,"#b3302c");p(147,2,1,1,"#e8c86a");
-p(104,30,16,22,"#6a5a40");p(102,28,20,3,"#4a4030");p(107,34,10,6,"#e8c86a");p(111,34,1,6,"#6a5a40");
-p(121,44,3,14,"#3a3a3a");
-if(S.gate>0){S.gate--;for(let i=0;i<9;i++)p(122,20+i*3,2,3,i%2?"#f2f2f2":"#c8302c")}else{for(let i=0;i<9;i++)p(124+i*4,45,4,2,i%2?"#f2f2f2":"#c8302c")}
-const n=S.play?Math.min(11,S.queue.length+1):5;
-for(let i=0;i<n;i++){const xx=94-i*8,bob=Math.floor(T/24+i)%7===0?1:0;p(xx+1,43+bob,3,3,SK[i%5]);p(xx+1,42+bob,3,1,HC[i%7]);p(xx,46+bob,5,7,CO[(i*3)%7]);p(xx+1,53,1,4,"#222");p(xx+3,53,1,4,"#222")}
-for(const f of flakes){p(f.x|0,f.y|0,1,1,"#f4f6fa");if(!reduced){f.y+=f.v;f.x+=Math.sin((T+f.v*100)/30)*.12;if(f.y>72){f.y=-1;f.x=Math.random()*160}}}}
-(function loop(){drawScene();requestAnimationFrame(loop)})();
-
-/* ---------- Son ---------- */
-let AC=null;
-function snd(type){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
-if(type==="stamp"){const b=AC.createBuffer(1,AC.sampleRate*.12|0,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=600;s.connect(f).connect(AC.destination);s.start(t)}
-else{const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=type==="bad"?140:type==="call"?660:880;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.2)}}catch(_){}}
-
-/* ---------- Rendu ---------- */
-function hud(){$("hDay").textContent=S.day;$("hDate").textContent=fmt(S.today);const m=Math.min(720,Math.floor(S.t/S.len*720));$("hClock").textContent=String(6+Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");$("hDone").textContent=S.done;$("hErr").textContent=S.err;$("hMoney").textContent=S.money}
-function say(who,t,k){const el=document.createElement("div");el.className="ln "+who;el.innerHTML=(who==="me"?"<b>Vous :</b> ":who==="npc"?"<b>Entrant :</b> ":"")+(k?`<span class="f" data-k="${k}">${esc(t)}</span>`:esc(t));$("log").appendChild(el);$("log").scrollTop=$("log").scrollHeight}
-function renderBook(){const d=S.day;let h=`<h3>Règlement · jour ${d}</h3><ul>`+RULES.filter(r=>r.d<=d&&(!r.until||d<=r.until)).map(r=>`<li class="f${r.d===d?" new":""}" data-k="${r.k}">${esc(r.t)}</li>`).join("")+"</ul>";
-h+=`<h4>Pays</h4><p class="small" style="margin:0">`+Object.values(C).map(c=>`${c.n} = ${c.fr}`).join(" · ")+`</p>`;
-if(d>=3)h+=`<h4>Villes de délivrance</h4><ul class="small">`+Object.values(C).map(c=>`<li><b>${c.fr}</b> : ${c.cities.join(", ")}</li>`).join("")+`</ul><h4>Sceaux valides</h4><div class="seals f" data-k="rule-seals">`+VALID.map(s=>`<span class="seal">${s}</span>`).join("")+`</div>`;
-if(d>=6)h+=`<h4>Recherchés</h4><div class="wanted">`+S.wanted.map((w,i)=>`<div class="w f" data-k="wanted-${i}"><canvas width="32" height="32"></canvas><div><b>${esc(w.name)}</b><br><span class="small">${esc(w.crime)}</span></div></div>`).join("")+`</div>`;
-$("book").innerHTML=h;if(d>=6)$("book").querySelectorAll(".w canvas").forEach((c,i)=>drawFace(c,S.wanted[i].face,"#b9b4a6"))}
-function renderDesk(e){const d=S.day,co=C[e.cc];
-let h=`<div class="doc pp" style="--c:${co.col}"><div class="pph"><span class="f" data-k="pp-country">${co.n}</span><small>ПАСПОРТ · passeport</small></div><div class="ppb"><canvas id="ppPhoto" class="photo f" data-k="pp-photo" width="32" height="32"></canvas><dl>
-<dt>Nom</dt><dd class="f" data-k="pp-name">${esc(e.pp.name)}</dd><dt>Né(e) le</dt><dd>${fmt(e.dob)}</dd><dt>Sexe</dt><dd>${e.sex}</dd>
-<dt>Délivré</dt><dd class="f" data-k="pp-city">${esc(e.pp.city)}</dd><dt>N°</dt><dd class="f" data-k="pp-num">${esc(e.pp.num)}</dd><dt>Expire le</dt><dd class="f" data-k="pp-exp">${fmt(e.pp.exp)}</dd></dl></div><div class="stz" id="stz"></div></div>`;
-if(d>=2)h+=e.pm?`<div class="doc pm"><div class="dh">Разрешение на въезд<br><small>Permis d'entrée</small></div><dl>
-<dt>Nom</dt><dd class="f" data-k="pm-name">${esc(e.pm.name)}</dd><dt>Passeport</dt><dd class="f" data-k="pm-num">${esc(e.pm.num)}</dd><dt>Motif</dt><dd class="f" data-k="pm-purpose">${e.pm.purpose}</dd><dt>Durée</dt><dd>${e.pm.dur}</dd><dt>Valide au</dt><dd class="f" data-k="pm-exp">${fmt(e.pm.exp)}</dd>${d>=7?`<dt>Poids décl.</dt><dd class="f" data-k="pm-weight">${e.pm.kg} kg</dd>`:""}</dl><span class="seal f" data-k="pm-seal">${esc(e.pm.seal)}</span></div>`
-:`<div class="doc miss f" data-k="pm-missing">Permis d'entrée<br><small>non présenté</small></div>`;
-if(d>=5)h+=e.vx?`<div class="doc vx"><div class="dh">Справка о прививке<br><small>Certificat de vaccination</small></div><dl><dt>Nom</dt><dd class="f" data-k="vx-name">${esc(e.vx.name)}</dd><dt>Vaccin</dt><dd>Poliomyélite</dd><dt>Date</dt><dd class="f" data-k="vx-date">${fmt(e.vx.date)}</dd><dt>Médecin</dt><dd>${e.vx.dr}</dd></dl></div>`
-:`<div class="doc miss f" data-k="vx-missing">Certificat de vaccination<br><small>non présenté</small></div>`;
-$("desk").innerHTML=h;drawFace($("ppPhoto"),e.pp.photo,"#b9b4a6")}
-
-/* ---------- Inspection ---------- */
-function clearSel(){S.sel=null;document.querySelectorAll(".f.sel").forEach(x=>x.classList.remove("sel"))}
-function flash(keys,cls){keys.forEach(k=>document.querySelectorAll(`[data-k="${k}"]`).forEach(x=>{x.classList.add(cls);setTimeout(()=>x.classList.remove(cls),1600)}))}
-function setInspect(v){S.inspect=v;document.body.classList.toggle("insp",v);$("bInspect").classList.toggle("on",v);$("bInspect").innerHTML=v?"Inspection : ON <small>(I)</small>":"Inspecter <small>(I)</small>";if(!v)clearSel();$("hint").textContent=v?"Cliquez sur deux éléments qui se contredisent (document, règle, visage, date…).":""}
-function inspectClick(k){if(!S.cur||S.busy)return;
-if(!S.sel){S.sel=k;document.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.classList.add("sel"));$("hint").textContent="Premier élément choisi. Cliquez sur le second.";return}
-if(S.sel===k){clearSel();return}
-const a=S.sel,b=k;clearSel();const f=S.cur.flaws.find(f=>f.keys.includes(a)&&f.keys.includes(b));
-if(f){snd("bad");flash([a,b],"bad");$("hint").textContent="Incohérence : "+f.why+".";if(!f.found){f.found=true;say("me",f.id==="wanted"?"Votre visage me dit quelque chose.":"Expliquez-moi ça.");say("npc",f.reply||pick(REP[f.id]||["..."]))}}
-else{snd("call");flash([a,b],"good");$("hint").textContent="Aucune incohérence entre ces deux éléments."}}
-document.addEventListener("click",ev=>{if(!S.inspect)return;const t=ev.target.closest("[data-k]");if(t){ev.preventDefault();inspectClick(t.dataset.k)}});
-
-/* ---------- Déroulement ---------- */
-function startDay(){S.today=dateOf(S.day);S.len=LEN[S.day];S.t=0;S.over=false;S.busy=false;S.done=S.ok=S.err=0;
-if(S.day>=6){const cr=[...CRIMES].sort(()=>Math.random()-.5);S.wanted=[0,1,2].map(i=>{const cc=pick(Object.keys(C)),co=C[cc],sex=chance(.7)?"M":"F";let l=pick(co.ln);if(sex==="F")l=co.fem(l);return{sex,name:l.toUpperCase()+", "+pick(sex==="M"?co.fm:co.ff),face:randFace(sex),crime:cr[i]}})}
-S.queue=Array.from({length:22},()=>gen());(SPECIAL[S.day]||[]).forEach(([at,mk])=>S.queue.splice(at,0,mk()));
-$("bDetain").hidden=S.day<6;$("scale").hidden=S.day<7;renderBook();hud();$("screen").hidden=true;S.play=true;setInspect(false);next()}
-function next(){if(S.over){endDay();return}const e=S.queue.shift()||gen();S.cur=e;$("log").innerHTML="";renderDesk(e);
-const who=$("who");who.classList.remove("in");drawFace($("portrait"),e.face,"#4a4436");void who.offsetWidth;who.classList.add("in");snd("call");
-if(S.day>=7)$("scale").innerHTML=`Balance : <b>${e.kgR} kg</b>`;
-say("me","Papiers, s'il vous plaît.");say("npc",e.greet);
-if(S.day>=2){say("me",e.foreign?"Motif de votre séjour ?":"Raison de votre passage ?");say("npc",e.talk,"talk-purpose")}}
-function reason(e,act){if(e.verdict==="accept")return act==="detain"?"Arrestation d'un voyageur en règle.":"Refus injustifié : les documents étaient en règle.";const w=e.flaws.map(f=>f.why).join(" ; ");if(act==="accept")return"Entrée autorisée malgré : "+w+".";if(e.verdict==="detain")return w+" — il fallait l'arrêter.";return"Arrestation injustifiée, un refus suffisait ("+w+")."}
-let citeT=0;
-function cite(t){const c=$("cite"),pen=S.err>2;c.innerHTML=`<b>${pen?"Citation · pénalité 5 ₽":"Avertissement"} n°${S.err}</b><p>${esc(t)}</p>`;c.hidden=false;clearTimeout(citeT);citeT=setTimeout(()=>c.hidden=true,5000)}
-function decide(act){if(!S.play||S.busy||!S.cur)return;if(act==="detain"&&S.day<6)return;S.busy=true;setInspect(false);
-const e=S.cur,ok=act===e.verdict,m={accept:["ВЪЕЗД РАЗРЕШЁН","ok"],refuse:["ОТКАЗАНО","no"],detain:["ЗАДЕРЖАН","det"]}[act];
-const z=$("stz");if(z)z.innerHTML=`<div class="stamp ${m[1]}">${m[0]}</div>`;snd("stamp");
-S.done++;S.tDone++;if(ok){S.ok++;S.tOk++}else{S.err++;S.tErr++;setTimeout(()=>snd("bad"),200);cite(reason(e,act))}
-if(act==="accept")S.gate=90;if(act==="detain")say("sys","Deux gardes emmènent l'entrant.");
-setTimeout(()=>say("npc",pick(LEAVE[act])),300);hud();
-setTimeout(()=>$("who").classList.remove("in"),1300);
-setTimeout(()=>{S.busy=false;S.cur=null;if(S.over)endDay();else next()},1900)}
-setInterval(()=>{if(!S.play)return;S.t+=.25;if(S.t>=S.len&&!S.over){S.over=true;say("sys","18:00 · Fin du service. Le poste ferme.");if(!S.busy){S.busy=true;setTimeout(()=>{S.busy=false;endDay()},1400)}}hud()},250);
-
-/* ---------- Écrans ---------- */
-function screen(h){const s=$("screen");s.innerHTML=h;s.hidden=false;const b=s.querySelector("button");if(b)b.focus()}
-function rules(d){return RULES.filter(r=>r.d<=d&&(!r.until||d<=r.until)).map(r=>`<li${r.d===d?' class="new"':""}>${r.d===d?"<b>Nouveau :</b> ":""}${esc(r.t)}</li>`).join("")}
-function showTitle(){screen(`<div class="title"><h1>КПП-7</h1><p class="sub">Poste-frontière n°7</p><p>Mars 1984. Vous êtes agent au poste-frontière n°7. Contrôlez les papiers, appliquez le règlement, ne laissez rien passer. Chaque jour apporte de nouvelles règles.</p>
-<ul class="how"><li><b>Accepter / Refuser</b> : tamponnez le passeport. À partir du jour 6, vous pourrez aussi <b>arrêter</b>.</li><li><b>Inspecter</b> : cliquez sur deux éléments qui se contredisent (un champ, une règle, la date du jour, le visage) pour confronter l'entrant.</li><li>2 avertissements gratuits par jour, puis 5 ₽ de pénalité par erreur. Loyer, chauffage et nourriture coûtent 35 ₽ par soir.</li><li>Raccourcis : A, R, D, I, Échap.</li></ul>
-<button id="go" class="big">Commencer le service</button></div>`);$("go").onclick=showBrief}
-function showBrief(){const d=S.day,n=NEWS[d];screen(`<div class="paper"><div class="mast">ПРАВДА ГРАНИЦЫ<small>La Pravda des frontières · ${fmt(dateOf(d))} · jour ${d}/7</small></div><h2>${n[0]}</h2><p>${n[1]}</p><p class="side">${n[2]}</p><h3>Directives du jour</h3><ul>${rules(d)}</ul><button id="go" class="big">Prendre son poste</button></div>`);$("go").onclick=startDay}
-function endDay(){if(!S.play)return;S.play=false;S.cur=null;setInspect(false);$("who").classList.remove("in");$("cite").hidden=true;
-const pay=S.ok*5,pen=Math.max(0,S.err-2)*5;S.money+=pay-pen-35;hud();const lost=S.money<0;
-screen(`<div class="paper"><div class="mast">Rapport de fin de service<small>Jour ${S.day} · ${fmt(S.today)}</small></div><table>
-<tr><td>Voyageurs traités</td><td>${S.done}</td></tr><tr><td>Décisions correctes (× 5 ₽)</td><td>+${pay} ₽</td></tr><tr><td>Erreurs (${S.err}, dont 2 tolérées)</td><td>−${pen} ₽</td></tr>
-<tr><td>Loyer</td><td>−15 ₽</td></tr><tr><td>Chauffage</td><td>−10 ₽</td></tr><tr><td>Nourriture</td><td>−10 ₽</td></tr><tr class="tot"><td>Épargne</td><td>${S.money} ₽</td></tr></table>
-<p>${lost?"Vous ne pouvez plus payer le loyer.":esc(pick(QUIPS))}</p><button id="go" class="big">${lost?"Continuer":S.day===7?"Voir le verdict du ministère":"Jour suivant"}</button></div>`);
-$("go").onclick=()=>{if(lost)showEnd("debt");else if(S.day===7)showEnd("done");else{S.day++;showBrief()}}}
-function showEnd(kind){const acc=S.tDone?Math.round(S.tOk/S.tDone*100):0;let t,b;
-if(kind==="debt"){t="Expulsé de votre logement";b="Criblé de dettes, vous êtes relevé de vos fonctions. On vous a vu plus tard vendre des cornichons à la gare de Pskov."}
-else if(acc>=90){t="Ordre de la Vigilance";b="Le ministère salue un agent exemplaire. Vous êtes promu chef de poste. Votre portrait sera accroché à côté de l'extincteur."}
-else if(acc>=70){t="Poste confirmé";b="Le ministère vous maintient au poste n°7. Quelques erreurs ont été remarquées, mais le thermos de la direction était plein ce jour-là."}
-else{t="Muté en Sibérie";b="Trop d'erreurs. Vous êtes muté à un poste-frontière en Iakoutie, où il ne passe personne. Absolument personne."}
-screen(`<div class="paper"><div class="mast">Verdict du ministère</div><h2>${t}</h2><p>${b}</p><table><tr><td>Jours de service</td><td>${S.day}/7</td></tr><tr><td>Voyageurs traités</td><td>${S.tDone}</td></tr><tr><td>Précision</td><td>${acc} %</td></tr><tr><td>Épargne finale</td><td>${S.money} ₽</td></tr></table><button id="go" class="big">Rejouer</button></div>`);
-$("go").onclick=()=>{Object.assign(S,{day:1,money:30,tDone:0,tOk:0,tErr:0});showBrief()}}
-
-/* ---------- Contrôles ---------- */
-$("bAccept").onclick=()=>decide("accept");$("bRefuse").onclick=()=>decide("refuse");$("bDetain").onclick=()=>decide("detain");
-$("bInspect").onclick=()=>{if(S.play)setInspect(!S.inspect)};
-$("bMute").onclick=()=>{S.mute=!S.mute;$("bMute").textContent=S.mute?"Son : non":"Son : oui"};
-document.addEventListener("keydown",ev=>{if(!S.play||ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=ev.key.toLowerCase();
-if(k==="a")decide("accept");else if(k==="r")decide("refuse");else if(k==="d")decide("detain");else if(k==="i")setInspect(!S.inspect);else if(k==="escape"){if(S.sel)clearSel();else setInspect(false)}});
-hud();showTitle();
-window.__S=S;
-}
-</script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/game.js"></script>
 </body>
 </html>
