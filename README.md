@@ -107,7 +107,7 @@ Aucune dépendance et aucune étape de build.
 
 - HTML, CSS et JavaScript, sans framework.
 - Pixel art dessiné sur `<canvas>` (portraits, scène enneigée).
-- Sons générés avec la Web Audio API.
+- Musique de fond originale (marche lente en ré mineur) et bruitages générés en direct avec la Web Audio API, sans fichier audio. Musique et bruitages se coupent séparément.
 - Polices : VT323 et Press Start 2P (Google Fonts).
 - Auth et base de données : Supabase (`@supabase/supabase-js` 2.119.0 via CDN).
 

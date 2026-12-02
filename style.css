@@ -100,3 +100,4 @@ body.insp .f:hover{outline:2px solid var(--gold)}
 .how summary{cursor:pointer;font:11px "Press Start 2P",monospace;padding:6px 0}
 .sch{background:#2f4a6a}
 #hSave{font-size:17px;color:#9fbf8f}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap}

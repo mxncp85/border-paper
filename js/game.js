@@ -260,7 +260,9 @@ function startDay(){
   S.queue=Array.from({length:24},()=>gen());
   if(S.mode==="campaign")campaignSpecials(S.day).forEach(([at,mk])=>S.queue.splice(at,0,mk()));
   $("bDetain").hidden=!canDetain();$("bSearch").hidden=!has("search");$("scale").hidden=!has("weight");
-  renderBook();hud();$("screen").hidden=true;S.play=true;setInspect(false);next();
+  renderBook();hud();$("screen").hidden=true;S.play=true;setInspect(false);
+  Music.setTempo(S.mode==="campaign"?82+S.day:Math.min(110,86+S.day*2));Music.setIntensity(1);
+  next();
 }
 function next(){if(S.over){endDay();return}
   const e=S.queue.shift()||gen();S.cur=e;$("log").innerHTML="";renderDesk(e);
@@ -308,7 +310,7 @@ function resume(mode){const s=Save.get()[mode];if(!s)return;Object.assign(S,JSON
 function newRun(mode){Object.assign(S,{mode,day:1,money:30,tDone:0,tOk:0,tErr:0,f:freshF(),fam:freshFam(),rules:new Set(),prevRules:[]});persist();showBrief()}
 
 /* ---------- Écrans ---------- */
-function screen(h){S.paused=true;const s=$("screen");s.innerHTML=h;s.hidden=false;const b=s.querySelector("button.big");if(b)b.focus()}
+function screen(h){Music.setIntensity(0);S.paused=true;const s=$("screen");s.innerHTML=h;s.hidden=false;const b=s.querySelector("button.big");if(b)b.focus()}
 function closeScreen(){$("screen").hidden=true;S.paused=false}
 function choice(cfg,done){
   screen(`<div class="paper"><div class="mast">${esc(cfg.title)}</div><p>${esc(cfg.text)}</p><div class="opts">${cfg.opts.map((o,i)=>`<button class="big alt" data-i="${i}">${esc(o.t)}</button>`).join("")}</div></div>`);
@@ -387,6 +389,7 @@ ${sv.campaign?`<button id="mCont" class="big">Continuer la campagne · jour ${sv
 <button id="mNew" class="big ${sv.campaign?"alt":""}">${sv.campaign?"Nouvelle campagne":"Commencer la campagne"}</button>
 ${sv.endless?`<button id="mECont" class="big alt">Continuer l'infini · jour ${sv.endless.day}</button>`:""}
 <button id="mEnd" class="big alt">Mode infini</button>
+<button id="mMusic" class="alt">${Music.isOn()?"Musique : oui":"Musique : non"}</button>
 </div>
 <p class="small">Record en mode infini : ${sv.best||0} jour${(sv.best||0)>1?"s":""}</p>
 ${sv.campaign||sv.endless||sv.best?`<button id="mReset" class="alt">Réinitialiser ma progression</button>`:""}
@@ -396,6 +399,7 @@ ${sv.campaign||sv.endless||sv.best?`<button id="mReset" class="alt">Réinitialis
   $("mNew").onclick=()=>sv.campaign?confirmBox("Nouvelle campagne",`Votre campagne en cours (jour ${sv.campaign.day}) sera remplacée. Continuer ?`,"Recommencer",()=>newRun("campaign")):newRun("campaign");
   if($("mECont"))$("mECont").onclick=()=>resume("endless");
   $("mEnd").onclick=()=>sv.endless?confirmBox("Mode infini",`Votre partie infinie en cours (jour ${sv.endless.day}) sera remplacée. Votre record est conservé. Continuer ?`,"Nouvelle partie",()=>newRun("endless")):newRun("endless");
+  $("mMusic").onclick=toggleMusic;
   if($("mReset"))$("mReset").onclick=()=>confirmBox("Réinitialiser ma progression",`Cela efface la campagne en cours, la partie infinie et votre record${Save.user()?", dans ce navigateur et sur votre compte en ligne":" dans ce navigateur"}. C'est définitif.`,"Tout effacer",async()=>{setSaveStatus(await Save.reset());showTitle()});
   renderAccount();
 }
@@ -421,7 +425,11 @@ function renderAccount(){
 /* ---------- Contrôles ---------- */
 $("bAccept").onclick=()=>decide("accept");$("bRefuse").onclick=()=>decide("refuse");$("bDetain").onclick=()=>decide("detain");$("bSearch").onclick=search;
 $("bInspect").onclick=()=>{if(S.play)setInspect(!S.inspect)};
-$("bMute").onclick=()=>{S.mute=!S.mute;$("bMute").textContent=S.mute?"Son : non":"Son : oui"};
+$("bMute").onclick=()=>{S.mute=!S.mute;$("bMute").textContent=S.mute?"Bruitages : non":"Bruitages : oui"};
+const musicLabel=()=>Music.isOn()?"Musique : oui":"Musique : non";
+function toggleMusic(){Music.toggle();$("bMusic").textContent=musicLabel();if($("mMusic"))$("mMusic").textContent=musicLabel()}
+$("bMusic").onclick=toggleMusic;$("bMusic").textContent=musicLabel();
+["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>Music.start(),{once:true}));
 $("bMenu").onclick=()=>{if(S.play&&!confirmQuit())return;showTitle()};
 function confirmQuit(){S.play=false;return true}
 document.addEventListener("keydown",ev=>{if(!S.play||S.paused||ev.ctrlKey||ev.metaKey||ev.altKey)return;if(ev.target.closest&&ev.target.closest("input"))return;const k=ev.key.toLowerCase();

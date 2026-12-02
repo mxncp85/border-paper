@@ -23,8 +23,7 @@
     <span>Traités <i id="hDone">0</i></span>
     <span>Erreurs <i id="hErr">0</i></span>
     <span>Épargne <i id="hMoney">30</i> ₽</span>
-    <button id="bMute" aria-label="Couper le son">Son : oui</button>
-    <button id="bMenu">Menu</button>
+    <span class="ctrls"><button id="bMusic">Musique : oui</button><button id="bMute" aria-label="Couper les bruitages">Bruitages : oui</button><button id="bMenu">Menu</button></span>
   </header>
   <section class="top">
     <div class="sceneBox"><canvas id="scene" width="160" height="72" aria-label="Le poste-frontière sous la neige"></canvas></div>
@@ -56,6 +55,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script src="js/data.js"></script>
 <script src="js/save.js"></script>
+<script src="js/music.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
